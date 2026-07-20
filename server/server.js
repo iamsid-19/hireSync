@@ -3,6 +3,8 @@ const express = require("express");
 const connectDB = require("./config/db");
 const Application = require("./models/Application");
 const authRoutes = require("./routes/authRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
+const authMiddleware = require("./middleware/authMiddleware");
 
 const app = express();
 
@@ -10,6 +12,7 @@ connectDB();
 
 app.use(express.json()); // so Express can read JSON bodies
 app.use("/api/auth", authRoutes);
+app.use("/api/applications", authMiddleware, applicationRoutes);
 
 app.get("/", (req, res) => {
     res.json({ message: "Server is running" });
